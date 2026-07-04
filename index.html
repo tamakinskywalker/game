@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>クリックゲーム</title>
+<style>
+body{
+  font-family: sans-serif;
+  text-align: center;
+  background: #f7f7ff;
+  padding: 40px;
+}
+.box{
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+button{
+  font-size: 18px;
+  padding: 10px 20px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+img{
+  max-width: 100%;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1 id="title">🎁 スタート</h1>
+  <p id="text">ここからクリックゲーム開始！</p>
+
+  <img id="img" src="" style="display:none;">
+
+  <br>
+
+  <button onclick="next()">次へ</button>
+</div>
+
+<script>
+let step = 0;
+
+const pages = [
+  {
+    title: "🎁 スタート",
+    text: "ようこそ！気になるなら次へ👇",
+    img: ""
+  },
+  {
+    title: "👀 まだ序盤",
+    text: "焦らないでｗ",
+    img: ""
+  },
+  {
+    title: "😂 え？",
+    text: "違うの想像した？ｗ",
+    img: "https://placekitten.com/400/250"
+  },
+  {
+    title: "😏 まだ続く",
+    text: "ここで終わりじゃないよ",
+    img: ""
+  },
+  {
+    title: "🤔 本当にあると思った？",
+    text: "気になるよねｗ",
+    img: ""
+  },
+  {
+    title: "🎉 ゴール！",
+    text: "おつかれさまｗ 完走しました！",
+    img: "https://placekitten.com/401/250"
+  }
+];
+
+function next(){
+  step++;
+  if(step >= pages.length) step = pages.length - 1;
+
+  document.getElementById("title").innerText = pages[step].title;
+  document.getElementById("text").innerText = pages[step].text;
+
+  const img = document.getElementById("img");
+
+  if(pages[step].img){
+    img.src = pages[step].img;
+    img.style.display = "block";
+  }else{
+    img.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
